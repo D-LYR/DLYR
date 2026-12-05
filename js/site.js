@@ -1645,13 +1645,17 @@
     if (e.id) a.setAttribute('data-exp', e.id);
     if (e.mini) a.setAttribute('data-min', e.mini);
     if (e.maxi) a.setAttribute('data-max', e.maxi);
-    /*  Trois destinations, dans cet ordre : sa page écrite à la main si
-        elle en a une, la page de présentation générique si elle est
-        déposée, et à défaut la réservation directe. Un lien vers une
-        page qui n'existe pas serait pire que pas de lien du tout. */
+    /*  Deux destinations : sa page écrite à la main si elle en a une, et
+        sinon la réservation directe — comme les dix cartes historiques du
+        catalogue.
+
+        NOUVEAU (05/12/2026, décision de Lorenzo) : une carte ne mène plus
+        à la page de présentation générique. Une affiche ou une carte qui
+        promet une expérience doit mener là où on la réserve, pas à un
+        synopsis. experience.html existe toujours et reste atteignable par
+        son adresse ; elle n'est simplement plus une destination de carte. */
     a.href = e.page ? (e.page + '.html')
-           : (pageFiche ? (PAGE_FICHE + '?exp=' + encodeURIComponent(e.id))
-                        : (RESERVER + encodeURIComponent(e.id)));
+           : (RESERVER + encodeURIComponent(e.id));
 
     var visuel = e.affiche
       ? '<div class="ph ph--dark"><img class="ph__img" loading="lazy" src="'
