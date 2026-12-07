@@ -58,7 +58,7 @@
       "description": (document.querySelector('meta[name="description"]') || {}).content || '',
       "image": game && game.img ? BASE + game.img : BASE + "uploads/brand/badge-vr.png",
       "brand": { "@type": "Brand", "name": "D'LYR" },
-      "offers": { "@type": "Offer", "price": "25", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": BASE + slug + '.html' }
+      "offers": { "@type": "Offer", "price": "25", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": BASE + slug }
     });
   }
 
