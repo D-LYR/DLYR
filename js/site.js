@@ -754,12 +754,37 @@
     if (ev === 'InitiateCheckout') adsConversion(GOOGLE_ADS_RESERVER);
   };
 
+  /* ---------- Consentement partagé avec le tunnel de réservation ----------
+     Le tunnel vit sur reservation.dlyr-vr.com. Un sous-domaine ne peut pas
+     lire le localStorage de ce site : le choix est donc recopié dans un
+     cookie posé sur le domaine parent, que les deux sites savent lire.
+     Sans ce cookie, aucune réservation ne remonte dans GA4.             */
+  function domaineDeConsentement() {
+    var parts = location.hostname.split('.');
+    return '.' + (parts.length > 2 ? parts.slice(-2).join('.') : location.hostname);
+  }
+  function ecrireCookieConsentement(choix) {
+    try {
+      var fin = '; domain=' + domaineDeConsentement() + '; path=/; samesite=Lax' +
+                (location.protocol === 'https:' ? '; secure' : '');
+      if (choix === 'accepted' || choix === 'refused') {
+        document.cookie = 'dlyr_consent=' + choix + '; max-age=31536000' + fin;
+      } else {
+        document.cookie = 'dlyr_consent=; max-age=0' + fin;
+      }
+    } catch (e) {}
+  }
+
   function analytics() {
     var KEY = 'dlyr_cookie_consent';
     try {
-      if (localStorage.getItem(KEY) === 'accepted') { loadGTM(); loadGoogleAds(); loadClarity(); loadMetaPixel(); loadTikTokPixel(); }
+      var choixMemorise = localStorage.getItem(KEY);
+      if (choixMemorise === 'accepted') { loadGTM(); loadGoogleAds(); loadClarity(); loadMetaPixel(); loadTikTokPixel(); }
+      // Visiteur qui avait déjà répondu avant ce correctif : on lui pose le cookie.
+      if (choixMemorise) ecrireCookieConsentement(choixMemorise);
     } catch (e) {}
     window.addEventListener('dlyr:consent', function (e) {
+      ecrireCookieConsentement(e.detail);
       if (e.detail === 'accepted') { loadGTM(); loadGoogleAds(); loadClarity(); loadMetaPixel(); loadTikTokPixel(); }
     });
     // Clic sur un lien téléphone ou mail → évènement « Contact »
@@ -832,7 +857,7 @@
       if (!a) return;
       e.preventDefault();
       var prev = null;
-      try { prev = localStorage.getItem(KEY); localStorage.removeItem(KEY); } catch (err) { return; }
+      try { prev = localStorage.getItem(KEY); localStorage.removeItem(KEY); ecrireCookieConsentement(null); } catch (err) { return; }
       if (document.querySelector('.cookiebar')) return;
       window.addEventListener('dlyr:consent', function (ev) {
         // Accord retiré : on efface les cookies de mesure/publicité et on recharge
