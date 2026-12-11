@@ -1,0 +1,38 @@
+# Anciennes adresses du site -> page actuelle (301 = deplacement definitif, pour Google)
+# Une ligne par adresse : source  destination  code
+
+# Ancien nom du catalogue
+/catalogue-vr.html                 /catalogue      301
+/catalogue-vr                      /catalogue      301
+/en/catalogue-vr.html              /en/catalogue   301
+/en/catalogue-vr                   /en/catalogue   301
+/jeux-vr.html                      /catalogue      301
+/jeux-vr                           /catalogue      301
+
+# Experiences retirees du catalogue
+/jeu-quantum-dome-project.html                         /catalogue     301
+/jeu-quantum-dome-project                              /catalogue     301
+/en/jeu-quantum-dome-project.html                      /en/catalogue  301
+/en/jeu-quantum-dome-project                           /en/catalogue  301
+/jeu-versailles-les-jardins-disparus-du-roi-soleil.html    /catalogue     301
+/jeu-versailles-les-jardins-disparus-du-roi-soleil         /catalogue     301
+/en/jeu-versailles-les-jardins-disparus-du-roi-soleil.html /en/catalogue  301
+/en/jeu-versailles-les-jardins-disparus-du-roi-soleil      /en/catalogue  301
+/jeu-gaudi-latelier-du-divin.html                      /catalogue     301
+/jeu-gaudi-latelier-du-divin                           /catalogue     301
+/en/jeu-gaudi-latelier-du-divin.html                   /en/catalogue  301
+/en/jeu-gaudi-latelier-du-divin                        /en/catalogue  301
+/jeu-spirit-of-the-wild.html                           /catalogue     301
+/jeu-spirit-of-the-wild                                /catalogue     301
+/en/jeu-spirit-of-the-wild.html                        /en/catalogue  301
+/en/jeu-spirit-of-the-wild                             /en/catalogue  301
+/jeu-time-quest.html                                   /catalogue     301
+/jeu-time-quest                                        /catalogue     301
+/en/jeu-time-quest.html                                /en/catalogue  301
+/en/jeu-time-quest                                     /en/catalogue  301
+
+# Pages supprimees
+/merci.html      /    301
+/merci           /    301
+/admin.html      /    301
+/admin           /    301
