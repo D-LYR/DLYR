@@ -10,6 +10,8 @@ window.DLYR_EN = Object.assign(window.DLYR_EN || {}, {
   "Coopératif · Science-fiction": "Co-op · Science fiction",
   "Multijoueur · Culture générale": "Multiplayer · General knowledge",
   "Histoire · Exploration": "History · Exploration",
+  "Napoléon — L'Épopée Immersive": "Napoleon — The Immersive Epic",
+  "Vivez la grande Histoire comme si vous y étiez : l'ascension fulgurante de l'Empereur, d'Austerlitz à la retraite de Russie.": "Live history as if you were there: the Emperor's meteoric rise, from Austerlitz to the retreat from Russia.",
   "Art · Architecture": "Art · Architecture",
   "Découvrir le jeu": "Discover the game",
   "Un laboratoire contaminé, des couloirs plongés dans le noir et une horde qui se rapproche : survivrez-vous assez longtemps pour percer le secret de X-Labs ?": "A contaminated lab, pitch-black corridors and a horde closing in: will you survive long enough to uncover the X-Labs secret?",
