@@ -112,7 +112,8 @@
     'jeu-snow-village': 'snow',
     'jeu-titanic-le-reve-englouti': 'titanic',
     'jeu-volcanic-warfare': 'volcanic',
-    'flechettes': 'flechettes'
+    'flechettes': 'flechettes',
+    'karaoke': 'custom-karaoke-mi2x'
   };
   /* Pass VR (page Expériences) et bon cadeau (page Offrir) : liens directs vers l'application D'LYR.
      Pass : repère du bouton « Sélectionner » (data-smeetz-cat) → code du pack (paramètre « pack »). */
