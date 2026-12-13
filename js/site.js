@@ -60,8 +60,9 @@
 (function () {
   document.documentElement.classList.add('js-anim');
   const PAGES = [
-    { href: 'catalogue.html',   label: 'Expériences', key: 'catalogue' },
-    { href: 'activites.html',   label: 'Activités',   key: 'activites', also: ['flechettes', 'arcade', 'karaoke'] },
+    { href: 'catalogue.html',   label: 'Expériences VR', key: 'catalogue' },
+    { href: 'karaoke.html',     label: 'Karaoké',     key: 'karaoke' },
+    { href: 'activites.html',   label: 'Activités',   key: 'activites', also: ['flechettes', 'arcade'] },
     { href: 'evenements.html',  label: 'Évènements',  key: 'evenements' },
     { href: 'entreprises.html', label: 'Entreprises', key: 'entreprises' },
     { href: 'snack-bar.html',   label: 'Bar&Snack',   key: 'snack' },
