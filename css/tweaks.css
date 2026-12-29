@@ -657,3 +657,17 @@ html[lang="en"] .soiree-card--soldout::after {
 .nav--xmas .nav__inner{ border-top-left-radius:0; border-top-right-radius:0; border-top:0; }
 @media (max-width:560px){ .xmas-bar{ font-size:12px; } .xmas-bar__sep{ display:none; } }
 #formules{ scroll-margin-top:110px; }
+
+/* Accueil : carrousel des expériences, 3 affiches à la fois (2 sur tablette, 1 sur mobile) */
+.xp .prail__track{ --pg:clamp(16px,2vw,28px); gap:var(--pg); scroll-snap-type:x mandatory; }
+.xp .pslide{ flex:0 0 calc((100% - 2*var(--pg))/3); grid-template-columns:1fr; align-items:start; align-content:start; justify-items:stretch; gap:16px; scroll-snap-align:start; }
+.xp .poster{ height:auto; width:100%; aspect-ratio:3/4; }
+.xp .pinfo{ gap:8px; align-items:flex-start; text-align:left; }
+.xp .pinfo .tag-genre{ font-size:12px; }
+.xp .pinfo__name{ font-size:clamp(20px,1.7vw,28px); }
+.xp .pinfo__theme{ font-size:12px; }
+.xp .pinfo__pitch{ font-size:14.5px; line-height:1.5; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.xp .pinfo__meta{ justify-content:flex-start; gap:8px 18px; }
+.xp .pinfo__meta li{ font-size:14px; }
+@media (max-width:900px){ .xp .pslide{ flex-basis:calc((100% - var(--pg))/2); } }
+@media (max-width:600px){ .xp .pslide{ flex-basis:82%; } }
