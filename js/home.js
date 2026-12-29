@@ -37,6 +37,15 @@
     { name: 'Desert Village', genre: 'Adapté aux enfants', theme: 'Coopératif · Cartoon', pitch: "Un constructeur sans scrupules veut raser le village. En famille, repoussez ses petits monstres et sauvez Desert Village !", dur: '30 min', pl: '2 à 12 joueurs', img: 'uploads/experiences/desert-village/desert-village-affiche.jpg', href: 'jeu-desert-village.html' },
     /* MASQUÉ (accord de diffusion non reçu) — { name: 'Gaudí — L\'Atelier du Divin', genre: 'Culturel', theme: 'Art · Architecture', pitch: "Comprendre Gaudí, plonger dans son atelier et reprendre son œuvre : la Sagrada Familia.", dur: '30 min', pl: '1 à 12 joueurs', img: 'uploads/experiences/gaudi/gaudi-affiche.jpg', href: 'jeu-gaudi-latelier-du-divin.html' }, */
   ];
+  /* Lien « Réserver » d'une affiche : la réservation directe de l'expérience (sinon sa fiche) */
+  function reserver(g) {
+    const B = window.DLYR_BOOK || {};
+    const base = B.base || 'https://reservation.dlyr-vr.com/?exp=';
+    const m = /[?&]exp=([^&]+)/.exec(g.href);
+    if (m) return base + m[1];
+    const k = (g.href.split('/').pop() || '').replace(/\.html?$/, '');
+    return (B.exp && B.exp[k]) ? base + B.exp[k] : g.href;
+  }
   function posters() {
     const grid = document.querySelector('[data-posters]');
     if (!grid) return;
@@ -54,7 +63,7 @@
             <li><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/></svg>${g.dur}</li>
             <li><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.4\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M15 19a4.5 4.5 0 0 1 6 0\"/></svg>${g.pl}</li>
           </ul>
-          <a class="btn btn--lime-o btn--sm" href="${g.href}">Découvrir</a>
+          <a class="btn btn--lime btn--sm" href="${reserver(g)}">Réserver</a>
         </div>
       </div>`).join('');
     /* chaque affiche adopte le ratio exact de son image : aucun recadrage */
