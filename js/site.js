@@ -1653,8 +1653,7 @@
         déposée, et à défaut la réservation directe. Un lien vers une
         page qui n'existe pas serait pire que pas de lien du tout. */
     a.href = e.page ? (e.page + '.html')
-           : (pageFiche ? (PAGE_FICHE + '?exp=' + encodeURIComponent(e.id))
-                        : (RESERVER + encodeURIComponent(e.id)));
+           : (RESERVER + encodeURIComponent(e.id));   // comme en production : l'affiche mène à la réservation
 
     var visuel = e.affiche
       ? '<div class="ph ph--dark"><img class="ph__img" loading="lazy" src="'
