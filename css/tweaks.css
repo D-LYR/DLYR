@@ -671,3 +671,17 @@ html[lang="en"] .soiree-card--soldout::after {
 .xp .pinfo__meta li{ font-size:14px; }
 @media (max-width:900px){ .xp .pslide{ flex-basis:calc((100% - var(--pg))/2); } }
 @media (max-width:600px){ .xp .pslide{ flex-basis:82%; } }
+/* Accueil : bandeau Expériences sur fond clair (sous la grande image) */
+.xp.bg-paper .accent, .xp.bg-paper .eyebrow-bar span{ color:var(--ink); }
+.xp.bg-paper .xp__lead{ color:rgba(28,48,36,.85); }
+.xp.bg-paper .pnav{ color:var(--ink); border-color:rgba(28,48,36,.35); }
+.xp.bg-paper .pnav:hover{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.xp.bg-paper .pdot{ background:rgba(28,48,36,.25); }
+.xp.bg-paper .pdot:hover{ background:rgba(28,48,36,.5); }
+.xp.bg-paper .pdot[aria-current="true"]{ background:var(--ink); }
+.xp.bg-paper .pinfo__name{ color:var(--ink); }
+.xp.bg-paper .pinfo__theme{ color:#5b4a14; }
+.xp.bg-paper .pinfo__pitch{ color:rgba(28,48,36,.8); }
+.xp.bg-paper .pinfo__meta li{ color:var(--ink); }
+.xp.bg-paper .pinfo__meta svg{ color:var(--ink); }
+.xp.bg-paper .poster{ box-shadow:0 14px 30px rgba(16,31,21,.28); }
