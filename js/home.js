@@ -73,8 +73,14 @@
     const slides = [...grid.children];
     let i = 0;
 
+    /* combien d'affiches sont visibles à la fois (3 sur ordinateur, 2 sur tablette, 1 sur mobile) */
+    const visibles = () => {
+      const pas = slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : slides[0].offsetWidth;
+      return Math.max(1, Math.round(grid.clientWidth / (pas || 1)));
+    };
     const go = (n, smooth) => {
-      i = (n + slides.length) % slides.length;
+      const dernier = Math.max(0, slides.length - visibles());
+      i = n > dernier ? 0 : n < 0 ? dernier : n;
       grid.scrollTo({ left: slides[i].offsetLeft - grid.offsetLeft, behavior: smooth === false ? 'auto' : 'smooth' });
       dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
     };
@@ -98,10 +104,10 @@
     grid.addEventListener('scroll', () => {
       clearTimeout(t);
       t = setTimeout(() => {
-        const c = grid.scrollLeft + grid.clientWidth / 2;
+        const c = grid.scrollLeft;
         let best = 0, bd = Infinity;
         slides.forEach((s, k) => {
-          const d = Math.abs(s.offsetLeft - grid.offsetLeft + s.offsetWidth / 2 - c);
+          const d = Math.abs(s.offsetLeft - grid.offsetLeft - c);
           if (d < bd) { bd = d; best = k; }
         });
         i = best;

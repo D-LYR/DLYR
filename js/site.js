@@ -2518,8 +2518,10 @@
         //    affichée plutôt que de montrer un blanc. C'est une décision,
         //    pas un oubli : si vous préférez que la section disparaisse,
         //    c'est une ligne à changer ici.
-        if (!j.evenements.length) return;
+        if (!j.evenements.length) return;           // aucune soirée : la section reste cachée
         poser(j.evenements);
+        var section = evcar.closest('section');
+        if (section) section.style.display = '';
       })
       .catch(function (err) {
         //  Jamais à l'écran du visiteur : la page garde ce qu'elle a.
