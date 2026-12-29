@@ -706,3 +706,10 @@ html[lang="en"] .soiree-card--soldout::after {
 .rdate__syngoal{ margin-top:16px !important; padding-top:14px; border-top:1px solid rgba(194,208,179,.2); }
 .rdate__syngoal strong{ color:var(--lime,#d4bc72); margin-right:6px; }
 html.rdate-syn-open, html.rdate-syn-open body{ overflow:hidden; }
+
+/* Expériences : bouton « Réserver » au survol d'une affiche (les affiches mènent déjà à la réservation) */
+a.xcard[href*="reservation.dlyr-vr.com"]::after{ content:"Réserver"; position:absolute; left:50%; top:62%; z-index:5; transform:translate(-50%,-50%) scale(.9); padding:13px 28px; border-radius:999px; background:var(--lime,#d4bc72); color:var(--ink,#1c3024); font-family:var(--f-btn); font-weight:800; font-size:17px; line-height:1; letter-spacing:.01em; white-space:nowrap; box-shadow:0 10px 28px rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; }
+html[lang="en"] a.xcard[href*="reservation.dlyr-vr.com"]::after{ content:"Book Now"; }
+a.xcard[href*="reservation.dlyr-vr.com"]:hover::after, a.xcard[href*="reservation.dlyr-vr.com"]:focus-visible::after{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+a.xcard[href*="reservation.dlyr-vr.com"] .ph__img{ transition:filter .3s ease; }
+a.xcard[href*="reservation.dlyr-vr.com"]:hover .ph__img{ filter:brightness(.72); }
