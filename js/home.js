@@ -37,12 +37,40 @@
     { name: 'Desert Village', genre: 'Adapté aux enfants', theme: 'Coopératif · Cartoon', pitch: "Un constructeur sans scrupules veut raser le village. En famille, repoussez ses petits monstres et sauvez Desert Village !", dur: '30 min', pl: '2 à 12 joueurs', img: 'uploads/experiences/desert-village/desert-village-affiche.jpg', href: 'jeu-desert-village.html' },
     /* MASQUÉ (accord de diffusion non reçu) — { name: 'Gaudí — L\'Atelier du Divin', genre: 'Culturel', theme: 'Art · Architecture', pitch: "Comprendre Gaudí, plonger dans son atelier et reprendre son œuvre : la Sagrada Familia.", dur: '30 min', pl: '1 à 12 joueurs', img: 'uploads/experiences/gaudi/gaudi-affiche.jpg', href: 'jeu-gaudi-latelier-du-divin.html' }, */
   ];
+  /* Lien « Réserver » d'une affiche : la réservation directe de l'expérience (sinon sa fiche) */
+  function reserver(g) {
+    const B = window.DLYR_BOOK || {};
+    const base = B.base || 'https://reservation.dlyr-vr.com/?exp=';
+    const m = /[?&]exp=([^&]+)/.exec(g.href);
+    if (m) return base + m[1];
+    const k = (g.href.split('/').pop() || '').replace(/\.html?$/, '');
+    return (B.exp && B.exp[k]) ? base + B.exp[k] : g.href;
+  }
+  /* Bouton « Synopsis » sur l'affiche (même fenêtre que la page Expériences, js/synopsis.js) */
+  const NAPOLEON = {
+    slug: 'napoleon', name: 'Napoléon — L\'Épopée Immersive', genre: 'Culturel', type: 'Exploration historique immersive',
+    pl: '1 à 12 joueurs', dur: 30, hidden: true,
+    story: [
+      "Prêt à voyager dans le temps ? Avec Napoléon, l’Épopée Immersive, vivez la grande Histoire en réalité virtuelle comme si vous y étiez.",
+      "Revivez l’ascension fulgurante de l’Empereur et explorez les deux visages d’un mythe fascinant : d’un côté, le génie militaire d’Austerlitz et l’héritage durable de ses institutions ; de l’autre, la brutalité des guerres, l’hécatombe de la retraite de Russie et le prix du pouvoir absolu.",
+      "Validée par un comité scientifique d’exception (Fondation Napoléon, Musée de la Légion d’honneur…), cette aventure VR spectaculaire vous plonge au cœur de l’action avant un face-à-face final avec Napoléon."
+    ]
+  };
+  function synopsis(g) {
+    if (!window.DLYR_SYN || !window.DLYR_GAMES) return '';
+    if (!window.DLYR_GAMES.some(x => x.slug === NAPOLEON.slug)) window.DLYR_GAMES.push(NAPOLEON);
+    const slug = /custom-napoleon/.test(g.href) ? NAPOLEON.slug
+      : (g.href.split('/').pop() || '').replace(/\.html?$/, '').replace(/^jeu-/, '');
+    const jeu = window.DLYR_GAMES.find(x => x.slug === slug);
+    return jeu ? window.DLYR_SYN.button(Object.assign({}, jeu, { cardTop: null })) : '';
+  }
   function posters() {
     const grid = document.querySelector('[data-posters]');
     if (!grid) return;
     grid.innerHTML = GAMES.map((g, i) => `
       <div class="pslide">
         <a class="poster" href="${g.href}" aria-label="${g.name}" data-fit>
+          ${synopsis(g)}
           <img class="poster__img" src="${g.img}" alt="${g.name} — affiche du jeu VR" loading="${i ? 'lazy' : 'eager'}">
         </a>
         <div class="pinfo">
@@ -54,7 +82,7 @@
             <li><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/></svg>${g.dur}</li>
             <li><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.4\"/><path d=\"M3.5 19a5.5 5.5 0 0 1 11 0M15 19a4.5 4.5 0 0 1 6 0\"/></svg>${g.pl}</li>
           </ul>
-          <a class="btn btn--lime-o btn--sm" href="${g.href}">Découvrir</a>
+          <a class="btn btn--lime btn--sm" href="${reserver(g)}">Réserver</a>
         </div>
       </div>`).join('');
     /* chaque affiche adopte le ratio exact de son image : aucun recadrage */
@@ -73,8 +101,14 @@
     const slides = [...grid.children];
     let i = 0;
 
+    /* combien d'affiches sont visibles à la fois (3 sur ordinateur, 2 sur tablette, 1 sur mobile) */
+    const visibles = () => {
+      const pas = slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : slides[0].offsetWidth;
+      return Math.max(1, Math.round(grid.clientWidth / (pas || 1)));
+    };
     const go = (n, smooth) => {
-      i = (n + slides.length) % slides.length;
+      const dernier = Math.max(0, slides.length - visibles());
+      i = n > dernier ? 0 : n < 0 ? dernier : n;
       grid.scrollTo({ left: slides[i].offsetLeft - grid.offsetLeft, behavior: smooth === false ? 'auto' : 'smooth' });
       dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
     };
@@ -98,10 +132,10 @@
     grid.addEventListener('scroll', () => {
       clearTimeout(t);
       t = setTimeout(() => {
-        const c = grid.scrollLeft + grid.clientWidth / 2;
+        const c = grid.scrollLeft;
         let best = 0, bd = Infinity;
         slides.forEach((s, k) => {
-          const d = Math.abs(s.offsetLeft - grid.offsetLeft + s.offsetWidth / 2 - c);
+          const d = Math.abs(s.offsetLeft - grid.offsetLeft - c);
           if (d < bd) { bd = d; best = k; }
         });
         i = best;
