@@ -210,9 +210,10 @@
     xmas.innerHTML = isEN
       ? '<span aria-hidden="true">🎁</span> <b>CHRISTMAS IS COMING</b><span class="xmas-bar__sep"> — </span><span>This year, give a thrill, give <b>D’LYR</b></span>'
       : '<span aria-hidden="true">🎁</span> <b>NOËL APPROCHE</b><span class="xmas-bar__sep"> — </span><span>Cette année, offrez des sensations, offrez du <b>D’LYR</b></span>';
-    nav.insertBefore(xmas, nav.firstChild);
-    nav.classList.add('nav--xmas');
-    body.classList.add('has-xmas');
+    // Bandeau désactivé après les fêtes : retirer les « // » des 3 lignes ci-dessous pour le réafficher
+    // nav.insertBefore(xmas, nav.firstChild);
+    // nav.classList.add('nav--xmas');
+    // body.classList.add('has-xmas');
     body.prepend(nav);
 
     // Lien d'évitement (RGAA 12.7) — première cible focusable de la page
