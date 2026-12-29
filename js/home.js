@@ -46,12 +46,31 @@
     const k = (g.href.split('/').pop() || '').replace(/\.html?$/, '');
     return (B.exp && B.exp[k]) ? base + B.exp[k] : g.href;
   }
+  /* Bouton « Synopsis » sur l'affiche (même fenêtre que la page Expériences, js/synopsis.js) */
+  const NAPOLEON = {
+    slug: 'napoleon', name: 'Napoléon — L\'Épopée Immersive', genre: 'Culturel', type: 'Exploration historique immersive',
+    pl: '1 à 12 joueurs', dur: 30, hidden: true,
+    story: [
+      "Prêt à voyager dans le temps ? Avec Napoléon, l’Épopée Immersive, vivez la grande Histoire en réalité virtuelle comme si vous y étiez.",
+      "Revivez l’ascension fulgurante de l’Empereur et explorez les deux visages d’un mythe fascinant : d’un côté, le génie militaire d’Austerlitz et l’héritage durable de ses institutions ; de l’autre, la brutalité des guerres, l’hécatombe de la retraite de Russie et le prix du pouvoir absolu.",
+      "Validée par un comité scientifique d’exception (Fondation Napoléon, Musée de la Légion d’honneur…), cette aventure VR spectaculaire vous plonge au cœur de l’action avant un face-à-face final avec Napoléon."
+    ]
+  };
+  function synopsis(g) {
+    if (!window.DLYR_SYN || !window.DLYR_GAMES) return '';
+    if (!window.DLYR_GAMES.some(x => x.slug === NAPOLEON.slug)) window.DLYR_GAMES.push(NAPOLEON);
+    const slug = /custom-napoleon/.test(g.href) ? NAPOLEON.slug
+      : (g.href.split('/').pop() || '').replace(/\.html?$/, '').replace(/^jeu-/, '');
+    const jeu = window.DLYR_GAMES.find(x => x.slug === slug);
+    return jeu ? window.DLYR_SYN.button(Object.assign({}, jeu, { cardTop: null })) : '';
+  }
   function posters() {
     const grid = document.querySelector('[data-posters]');
     if (!grid) return;
     grid.innerHTML = GAMES.map((g, i) => `
       <div class="pslide">
         <a class="poster" href="${g.href}" aria-label="${g.name}" data-fit>
+          ${synopsis(g)}
           <img class="poster__img" src="${g.img}" alt="${g.name} — affiche du jeu VR" loading="${i ? 'lazy' : 'eager'}">
         </a>
         <div class="pinfo">
