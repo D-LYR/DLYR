@@ -83,12 +83,6 @@ window.DLYR_EN = Object.assign(window.DLYR_EN || {}, {
   "Tomate, mozzarella, poulet, oignons rouges": "Tomato, mozzarella, chicken, red onions",
   "Tomate, mozzarella, aubergines, courgettes, poivrons grillés": "Tomato, mozzarella, aubergine, courgette, grilled peppers",
   "Crème, mozzarella, saumon fumé, roquette, citron": "Cream, mozzarella, smoked salmon, rocket, lemon",
-  /* ---------- Avis clients (accueil) — le nœud texte inclut les guillemets ---------- */
-  "\"Une expérience VR bluffante ! On s'est cru dans le jeu pendant 30 minutes. L'équipe est top et le bar parfait pour finir la soirée.\"": "\"A mind-blowing VR experience! We felt inside the game for 30 minutes. The team is great and the bar is perfect to end the evening.\"",
-  "\"Organisé l'EVJF de ma sœur ici, soirée inoubliable. Quiz Hologame, fléchettes, boissons… tout y était. Je recommande à 200%.\"": "\"Organised my sister's hen party here — an unforgettable night. Hologame quiz, darts, drinks… it had everything. I recommend it 200%.\"",
-  "\"Le meilleur spot de Colombes pour s'amuser entre potes. Les jeux sont variés et l'immersion est totale. On reviendra !\"": "\"The best spot in Colombes for fun with friends. The games are varied and the immersion is total. We'll be back!\"",
-  "\"Anniversaire de mon fils au top, les enfants ont adoré la réalité virtuelle. Accueil chaleureux et formule goûter parfaite.\"": "\"My son's birthday was a hit — the kids loved virtual reality. Warm welcome and a perfect snack package.\"",
-  "\"Team building d'entreprise réussi. Ambiance garantie, défis VR en équipe et privatisation impeccable. Bravo à toute l'équipe.\"": "\"A successful corporate team building. Great atmosphere, team VR challenges and flawless private hire. Well done to the whole team.\"",
   /* ---------- Avis (pages jeux) ---------- */
   "\"Le meilleur jeu VR auquel j'ai joué ! L'immersion est totale, on sursaute pour de vrai. Mention spéciale au mode coopératif à 6, c'est l'éclate totale.\"": "\"The best VR game I've ever played! The immersion is total — you jump for real. Special mention for the 6-player co-op mode, an absolute blast.\"",
   "\"Frissons garantis. On se croit vraiment au cœur d'une invasion de zombies. Le free roaming change tout : on bouge, on se cache, on court. Bluffant.\"": "\"Guaranteed chills. You really feel at the heart of a zombie invasion. Free roaming changes everything: you move, you hide, you run. Stunning.\"",
