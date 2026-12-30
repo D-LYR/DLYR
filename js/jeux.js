@@ -62,12 +62,15 @@
   }
 
   /* ---- Avis carousel ---- */
+  /*  Vrais avis Google de la fiche D'LYR (30/12/2026), à la place des avis
+      d'exemple. Mêmes avis que sur l'accueil (GOOGLE_REVIEWS dans home.js). */
   const AVIS = [
-    { n: 'Thomas M.', t: "Le meilleur jeu VR auquel j'ai joué ! L'immersion est totale, on sursaute pour de vrai. Mention spéciale au mode coopératif à 6, c'est l'éclate totale." },
-    { n: 'Laura P.',  t: "Frissons garantis. On se croit vraiment au cœur d'une invasion de zombies. Le free roaming change tout : on bouge, on se cache, on court. Bluffant." },
-    { n: 'Yanis K.',  t: "Venu pour mon EVG, on a adoré Outbreak Lab. Difficulté bien dosée, ambiance au top. On a enchaîné deux sessions tellement c'était prenant." },
-    { n: 'Nadia B.',  t: "Une expérience intense et hyper réaliste. L'équipe explique très bien le fonctionnement, même pour les débutants. On reviendra tester les autres jeux !" },
-    { n: 'Marc D.',   t: "Graphismes superbes, sensations garanties. Parfait pour les amateurs d'action et d'horreur. 30 minutes qui passent à toute vitesse." },
+    { n: "Katia BERNARDINI", t: "Très bonne expérience de VR entre collègues. Cadre acceuillant et atypique pour passer de bons moments." },
+    { n: "Clara Le Corre", t: "Expérience validée chez D’lyr, nous avons apprécié la diversité des modes proposés, on a choisi Titanic, l’immersion a dépassé mes attentes ! Gros plus sur l’espace accueil / bar qui fait une forte impression & donne envie de s’attarder boire un verre :) On reviendra tester d’autres modes entre amis!!" },
+    { n: "Vincent Dussard", t: "Super expérience dès l'accueil ! À notre arrivée on a été reçu par une équipe au top, clairement passionnée! L'entrée et la zone d'attente sont magnifiques et super confortable, ça change clairement du standing des autres du genre (escape games etc) Et l'expérience en elle même est super immersive, on a eu l'occasion de tester deux jeux; un escape game intelligent et bien adapté à la VR et mon préféré, l'immersif du Titanic, un vrai voyage dans le temps! On a hâte d'entendre l'avancé du projet avec les nouveaux jeux et les futurs événements !" },
+    { n: "Yann", t: "Super expérience de réalité virtuelle, nous sommes venus entre amis et avons passé un excellent moment. Différents jeux possibles, il y en a pour tous les goûts ! L’accueil est au top avec le sourire et des explications claires. On passe un excellent moment, un espace parfait également je pense pour organiser un team building." },
+    { n: "Margaux Combes", t: "L'immersion en réalité virtuelle est tout simplement bluffante et l'espace est vraiment impressionnant. L'équipe est accueillante, passionnée et prend le temps de bien tout expliquer avant de se lancer. Vous pouvez y aller les yeux fermés. Je recommande à 100 % !" },
+    { n: "Oscar", t: "Super expérience, je recommande accueil chaleureux, bonne ambiance, très intuitif à prendre en main, je vous conseille fortement l’expérience Harbor Siege en amis ou entre collègues c’est très fun 😂" },
   ];
   (function avis() {
     const root = document.querySelector('[data-javis]'); if (!root) return;
