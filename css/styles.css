@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    D'LYR — Design system
    Reconstruit fidèlement depuis la maquette Figma
    ============================================================ */
@@ -1451,7 +1451,7 @@ div[id*="smtz"] {
    Masquage temporaire Lancement : Sections Avis clients & Notes
    (Pour réafficher plus tard, supprimer ou commenter ce bloc)
    ============================================================ */
-.rev,
-.javis {
+.rev {
   display: none !important;
 }
+/* .javis (avis des pages jeux) réaffiché le 30/12/2026 : vrais avis Google et vraie note. */
