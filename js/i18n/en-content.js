@@ -83,12 +83,6 @@ window.DLYR_EN = Object.assign(window.DLYR_EN || {}, {
   "Tomate, mozzarella, poulet, oignons rouges": "Tomato, mozzarella, chicken, red onions",
   "Tomate, mozzarella, aubergines, courgettes, poivrons grillés": "Tomato, mozzarella, aubergine, courgette, grilled peppers",
   "Crème, mozzarella, saumon fumé, roquette, citron": "Cream, mozzarella, smoked salmon, rocket, lemon",
-  /* ---------- Avis (pages jeux) ---------- */
-  "\"Le meilleur jeu VR auquel j'ai joué ! L'immersion est totale, on sursaute pour de vrai. Mention spéciale au mode coopératif à 6, c'est l'éclate totale.\"": "\"The best VR game I've ever played! The immersion is total — you jump for real. Special mention for the 6-player co-op mode, an absolute blast.\"",
-  "\"Frissons garantis. On se croit vraiment au cœur d'une invasion de zombies. Le free roaming change tout : on bouge, on se cache, on court. Bluffant.\"": "\"Guaranteed chills. You really feel at the heart of a zombie invasion. Free roaming changes everything: you move, you hide, you run. Stunning.\"",
-  "\"Venu pour mon EVG, on a adoré Outbreak Lab. Difficulté bien dosée, ambiance au top. On a enchaîné deux sessions tellement c'était prenant.\"": "\"Came for my stag do and we loved Outbreak Lab. Well-balanced difficulty, great atmosphere. We played two sessions back to back it was so gripping.\"",
-  "\"Une expérience intense et hyper réaliste. L'équipe explique très bien le fonctionnement, même pour les débutants. On reviendra tester les autres jeux !\"": "\"An intense, hyper-realistic experience. The team explains everything very well, even for beginners. We'll be back to try the other games!\"",
-  "\"Graphismes superbes, sensations garanties. Parfait pour les amateurs d'action et d'horreur. 30 minutes qui passent à toute vitesse.\"": "\"Superb graphics, guaranteed thrills. Perfect for action and horror fans. 30 minutes that fly by.\""
 });
 
 /* Compléments (titres/méta pages jeux + divers) */
