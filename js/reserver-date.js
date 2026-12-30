@@ -199,8 +199,9 @@
   Promise.allSettled([
     get('horaires_ouverture?select=jour,ouvert,ouverture,fermeture,groupe_tarifaire'),
     get(`horaires_exceptions?select=jour_date,ouvert,ouverture,fermeture,groupe_tarifaire,libelle&jour_date=gte.${first}&jour_date=lte.${last}`),
-    get('tarifs_grille?select=prix_cents,groupe_tarifaire,experience_id&experience_id=is.null')
-  ]).then(([h, x, t]) => {
+        get('tarifs_grille?select=prix_cents,groupe_tarifaire,experience_id&experience_id=is.null'),
+         get('experiences?select=id,min_participants,max_participants&is_active=eq.true')
+     ]).then(([h, x, t, e]) => {
     if (h.status === 'fulfilled' && Array.isArray(h.value) && h.value.length) {
       HOURS = {}; h.value.forEach(r => { HOURS[r.jour] = r; });
     }
@@ -212,6 +213,9 @@
         g.min = Math.min(g.min, r.prix_cents); g.max = Math.max(g.max, r.prix_cents);
       });
     }
+           /*  UNE SEULE SOURCE POUR LE NOMBRE DE JOUEURS : LA BASE.
+Avant, min et max venaient du texte lu dans games-data.js, pendant que l'outil de reservation lisait experiences.min_participants et max_participants. Les deux ont diverge sur cinq jeux (29/12/2026) : un client seul ne voyait pas des experiences que l'outil lui aurait acceptees. Si la lecture echoue, on ne touche a rien : le site garde ses anciens nombres plutot que de n'afficher aucun jeu. */
+     if (e.status === 'fulfilled' && Array.isArray(e.value) && e.value.length) { const parCode = {}; e.value.forEach(r => { if (r && r.id) parCode[r.id] = r; }); GAMES.forEach(g => { const r = parCode[g.code]; if (!r) return; const mn = Number(r.min_participants), mx = Number(r.max_participants); if (!isFinite(mn) || !isFinite(mx) || mn < 1 || mx < mn) return; g.min = mn; g.max = mx; g.pl = EN ? (mn + ' to ' + mx + ' players') : (mn + ' \u00e0 ' + mx + ' joueurs'); }); }
     /* Une date reçue dans l'adresse mais fermée n'est pas gardée */
     if (state.date && !dayRule(new Date(state.date + 'T00:00:00')).open) state.date = null;
     if (state.date && (state.date < first || state.date > last)) state.date = null;
