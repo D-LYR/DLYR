@@ -148,16 +148,13 @@
   }
 
   /* ---------- Carrousel d'avis ---------- */
-  const REVIEWS = [
-    { n: 'Thomas M.', c: '#43744c', t: "Une expérience VR bluffante ! On s'est cru dans le jeu pendant 30 minutes. L'équipe est top et le bar parfait pour finir la soirée." },
-    { n: 'Sophie L.', c: '#55703a', t: "Organisé l'EVJF de ma sœur ici, soirée inoubliable. Quiz Hologame, fléchettes, boissons… tout y était. Je recommande à 200%." },
-    { n: 'Julien R.', c: '#1b8a4b', t: "Le meilleur spot de Colombes pour s'amuser entre potes. Les jeux sont variés et l'immersion est totale. On reviendra !" },
-    { n: 'Inès B.',   c: '#c2410c', t: "Anniversaire de mon fils au top, les enfants ont adoré la réalité virtuelle. Accueil chaleureux et formule goûter parfaite." },
-    { n: 'Karim D.',  c: '#43744c', t: "Team building d'entreprise réussi. Ambiance garantie, défis VR en équipe et privatisation impeccable. Bravo à toute l'équipe." },
-  ];
+  /*  Avis d'exemple retirés le 30/12/2026 (demande de Lorenzo) : ils n'étaient
+      pas affichés, mais restaient lisibles dans le code de la page. Les vrais
+      avis sont ceux de Google, plus bas (GOOGLE_REVIEWS). */
+  const REVIEWS = [];
   function reviews() {
     const root = document.querySelector('[data-reviews]');
-    if (!root) return;
+    if (!root || !REVIEWS.length) return;
     const track = root.querySelector('[data-rev-track]');
     const dots = document.querySelector('[data-rev-dots]');
     track.innerHTML = REVIEWS.map(r => `
