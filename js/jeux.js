@@ -130,3 +130,26 @@
     gmq.innerHTML = seq.map(([txt, ic]) => `<span class="marquee__item">${ic} ${txt}</span>`).join('');
   }
 })();
+
+/* ---------- Note Google en direct (pages jeux) — 30/12/2026 ----------
+   Même source que l'accueil (home.js, googleRating) : dernier relevé de la
+   fiche Google. La valeur écrite dans la page reste affichée en cas d'échec. */
+(function noteGoogle() {
+  const els = document.querySelectorAll('.javis [data-g-note]');
+  if (!els.length) return;
+  const en = document.documentElement.lang === 'en';
+  fetch('https://yeuvlnlkkonxstkgdrxf.supabase.co/rest/v1/rpc/public_google_rating', {
+    method: 'POST',
+    headers: { apikey: 'sb_publishable_oKOLGd461XVPULJR0jB5xg_O2EA1uLj', 'Content-Type': 'application/json' },
+    body: '{}'
+  })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      const g = Array.isArray(d) ? d[0] : null;
+      const note = g ? Number(g.note) : NaN;
+      if (!(note > 0 && note <= 5)) return;
+      const txt = en ? note.toFixed(1) : note.toFixed(1).replace('.', ',');
+      els.forEach(el => { el.textContent = txt; });
+    })
+    .catch(() => {});
+})();
