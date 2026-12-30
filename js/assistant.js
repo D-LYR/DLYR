@@ -233,12 +233,19 @@
     document.body.appendChild(wrap);
 
     // Le bouton s'efface tant que la bannière cookies est affichée (elle occupe le bas de l'écran).
+    // Sur mobile (30/12/2026, demande de Lorenzo) : il n'apparaît qu'après un défilement
+    // d'environ 60 % de l'écran. Au chargement, il cachait le bouton « Offrir » et la note Google.
+    var mobile = window.matchMedia ? window.matchMedia('(max-width: 900px)') : null;
     var watch = function () {
       var cb = document.querySelector('.cookiebar');
-      btn.classList.toggle('is-hidden', !!(cb && cb.classList.contains('cookiebar--in')));
+      var cookies = !!(cb && cb.classList.contains('cookiebar--in'));
+      var enHaut = !!(mobile && mobile.matches) && (window.scrollY || window.pageYOffset || 0) < window.innerHeight * 0.6;
+      btn.classList.toggle('is-hidden', cookies || enHaut);
     };
     watch();
     setInterval(watch, 1500);
+    window.addEventListener('scroll', watch, { passive: true });
+    window.addEventListener('resize', watch);
   }
 
   function open() {
