@@ -64,6 +64,41 @@
     const jeu = window.DLYR_GAMES.find(x => x.slug === slug);
     return jeu ? window.DLYR_SYN.button(Object.assign({}, jeu, { cardTop: null })) : '';
   }
+  /* ---------- Affiches et genre pilotés par l'application (30/12/2026) ----------
+     Le carrousel est dessiné avec les fichiers du site ; dès que la liste
+     des expériences arrive, l'affiche et la 1re partie du Genre saisis dans
+     l'application D'LYR remplacent ceux du fichier. Sans réponse, rien ne
+     change. */
+  function afficherDepuisLApplication() {
+    const grid = document.querySelector('[data-posters]');
+    if (!grid) return;
+    const SRC = 'https://yeuvlnlkkonxstkgdrxf.supabase.co/functions/v1/experiences-publiques';
+    const B = window.DLYR_BOOK || { exp: {} };
+    fetch(SRC)
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        const liste = d && Array.isArray(d.experiences) ? d.experiences : null;
+        if (!liste) return;
+        grid.querySelectorAll('.pslide').forEach(s => {
+          const a = s.querySelector('a.poster');
+          if (!a) return;
+          const href = a.getAttribute('href') || '';
+          const m = /[?&]exp=([^&]+)/.exec(href);
+          const page = (href.split('/').pop() || '').replace(/\.html?$/, '');
+          const code = m ? decodeURIComponent(m[1]) : (B.exp && B.exp[page]) || '';
+          const e = liste.find(x => x && ((code && x.id === code) || (page && x.page === page)));
+          if (!e || e.actif === false) return;
+          const img = a.querySelector('img');
+          const url = SRC + '?affiche=' + encodeURIComponent(e.id);
+          if (e.affiche && img && img.getAttribute('src') !== url) img.src = url;
+          const cat = String(e.genre || '').split(',')[0].trim();
+          const tag = s.querySelector('.tag-genre');
+          if (cat && tag && tag.textContent !== cat) tag.textContent = cat;
+        });
+      })
+      .catch(() => {});
+  }
+
   function posters() {
     const grid = document.querySelector('[data-posters]');
     if (!grid) return;
@@ -463,6 +498,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    icons(); posters(); reviews(); googleReviews(); eventsCarousel(); counters(); googleRating(); videoTestimonials(); videoFiles();
+    icons(); posters(); afficherDepuisLApplication(); reviews(); googleReviews(); eventsCarousel(); counters(); googleRating(); videoTestimonials(); videoFiles();
   });
 })();
