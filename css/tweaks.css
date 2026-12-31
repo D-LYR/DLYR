@@ -724,3 +724,6 @@ a.xcard[href*="reservation.dlyr-vr.com"]:hover .ph__img{ filter:brightness(.72);
 .xcard .xcard__header{ top:auto !important; bottom:0; padding:30px 58px 14px 14px; background:linear-gradient(0deg, rgba(8,16,11,.6) 0%, rgba(8,16,11,0) 100%); }
 .xcard .xcard__tags{ margin-bottom:0; flex-wrap:wrap; row-gap:6px; }
 .cat__grid .rdate__synbtn{ top:auto !important; bottom:10px; }
+
+/* Titre en haut : on le montre aussi pour les affiches qui le cachaient (Icarus Station, Titanic) */
+.xcard .xcard__footer--noname .xcard__name{ position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; }
