@@ -358,6 +358,7 @@ window.DLYR_EN = Object.assign(window.DLYR_EN || {}, {
   "3 sessions VR au choix.": "3 VR sessions of your choice.",
   "4 sessions VR au choix.": "4 VR sessions of your choice.",
   "Adapté aux enfants": "Kid-friendly",
+  "Adapté aux plus jeunes": "For younger players",
   "En famille": "Family",
 
   /* ---------- Contact ---------- */
