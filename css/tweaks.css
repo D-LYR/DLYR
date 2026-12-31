@@ -715,15 +715,14 @@ a.xcard[href*="reservation.dlyr-vr.com"] .ph__img{ transition:filter .3s ease; }
 a.xcard[href*="reservation.dlyr-vr.com"]:hover .ph__img{ filter:brightness(.72); }
 
 /* Affiches (Expériences, Réserver par date) : titre, durée et joueurs EN HAUT de l'affiche,
-   étiquettes de genre et bouton synopsis EN BAS (31/12/2026, demande de Lorenzo). Les
+   étiquettes à la hauteur réglée dans l'application (31/12/2026, demande de Lorenzo). Les
    affiches venues de l'application ont leur propre titre en bas : le nôtre ne s'y
    superpose plus. */
 .xcard .xcard__footer{ top:0 !important; bottom:auto !important; padding:16px 14px 34px; background:linear-gradient(180deg, rgba(8,16,11,.72) 0%, rgba(8,16,11,.45) 55%, rgba(8,16,11,0) 100%); }
 .xcard .xcard__meta{ flex-wrap:wrap; row-gap:2px; }
 .xcard .xcard__meta span{ white-space:nowrap; }
-.xcard .xcard__header{ top:auto !important; bottom:0; padding:30px 58px 14px 14px; background:linear-gradient(0deg, rgba(8,16,11,.6) 0%, rgba(8,16,11,0) 100%); }
+.xcard .xcard__header{ padding:16px 58px 16px 14px; }
 .xcard .xcard__tags{ margin-bottom:0; flex-wrap:wrap; row-gap:6px; }
-.cat__grid .rdate__synbtn{ top:auto !important; bottom:10px; }
 
 /* Titre en haut : on le montre aussi pour les affiches qui le cachaient (Icarus Station, Titanic) */
 .xcard .xcard__footer--noname .xcard__name{ position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; }
